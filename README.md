@@ -1,2 +1,2 @@
-# Visit the website [here](https://flc-lab.com/)
+# Visit the website [here](https://flclab.github.io/flc-web/)
 
