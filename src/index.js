@@ -5,6 +5,10 @@ import './index.css';
 import Layout from './Layout';
 import AlumniPage from './AlumniPage';
 
+// Base path the site is served from (e.g. "/flc-web" on GitHub Pages, "" on a custom domain).
+// CRA sets PUBLIC_URL to "." when package.json "homepage" is ".", which is not a valid router basename.
+const BASENAME = process.env.PUBLIC_URL && process.env.PUBLIC_URL.startsWith('/') ? process.env.PUBLIC_URL : '';
+
 // ReactDOM.render(
 //   <React.StrictMode>
 //     <App />
@@ -25,7 +29,7 @@ function PageNotFound() {
     }}>
       <h1 style={{ fontSize: '4rem', margin: 0 }}>404</h1>
       <p style={{ fontSize: '1.5rem', margin: '1rem 0' }}>Page Not Found</p>
-      <a href="/" style={{
+      <a href={`${BASENAME}/`} style={{
         marginTop: '1rem',
         padding: '0.5rem 1.5rem',
         background: '#ff9100',
@@ -48,7 +52,7 @@ function Shop() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={BASENAME}>
       <Routes>
         <Route path="/" element={<Layout />} />
         <Route path="alumni" element={<AlumniPage />} />
